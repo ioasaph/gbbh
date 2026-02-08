@@ -12,7 +12,12 @@ function Tag.new(tagger, target, cause)
     instance._target = target
     instance._cause = cause
 
-    instance._priority = UnitUtils.getPriority(instance._target)
+    if (mod:get("ping_owner_priority") and self._tagger == UnitUtils.getLocalUnit()) then
+        instance._priority = math.huge
+    else
+        instance._priority = UnitUtils.getPriority(instance._target)
+    end
+
     return instance
 end
 
@@ -48,8 +53,6 @@ function Tag:compare(otherTag)
     if (self:equals(otherTag)) then
         return 0
     elseif (otherTag:isExpired()) then
-        return 1
-    elseif (self._cause == Enum.Cause.Ping and mod:get("ping_owner_priority") and self._tagger == UnitUtils.getLocalUnit()) then
         return 1
     elseif (self._cause == Enum.Cause.Rescue and otherTag:getCause() ~= Enum.Cause.Rescue) then
         return 1

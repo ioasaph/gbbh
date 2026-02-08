@@ -18,8 +18,11 @@ local function isPlayingMission()
 end
 
 local currentTag = nil
+local debounce = 0.0
 local function updateTag(newTag)
-    if (currentTag ~= nil) then
+    if (debounce > 0.0) then
+        return false
+    elseif (currentTag ~= nil) then
         if (newTag:equals(currentTag) or newTag:getTarget() == currentTag:getTarget()) then
             -- mod:debug(string.format("New tag is the same as current tag"))
             return false
@@ -38,6 +41,7 @@ local function updateTag(newTag)
         -- mod:debug("Tag accepted")
     end
 
+    debounce = 0.25
     return result
 end
 
@@ -121,17 +125,19 @@ mod:hook_safe("SmartTag", "init", function(_, _, _, taggerUnit, targetUnit)
         return
     end
 
-    if (updateTag(Tag.new(taggerUnit, targetUnit, Enum.Cause.Ping))) then
+    if ((currentTag ~= nil and currentTag:getTarget() ~= targetUnit) and UnitUtils.getPriority(unit) == -1 and updateTag(Tag.new(taggerUnit, targetUnit, Enum.Cause.Ping))) then
         mod:echo(string.format("[Ping] Helping %s with %s", UnitUtils.getCharacterName(UnitUtils.getPlayerFromUnit(taggerUnit)), UnitUtils.getBreedName(targetUnit)))
     end
 end)
 
-function mod.update()
+function mod.update(dt)
     if (not isPlayingMission()) then
         queue = nil
         currentTag = nil
         return
     end
+
+    debounce = debounce - dt
 
     if (mod:get("rescue_enabled")) then
         if (mod:get("rescue_owner_priority") and rescue(UnitUtils.getLocalPlayer())) then

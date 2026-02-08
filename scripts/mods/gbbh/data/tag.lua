@@ -12,7 +12,7 @@ function Tag.new(tagger, target, cause)
     instance._target = target
     instance._cause = cause
 
-    if (mod:get("ping_owner_priority") and self._tagger == UnitUtils.getLocalUnit()) then
+    if (mod:get("ping_owner_priority") and instance._tagger == UnitUtils.getLocalUnit()) then
         instance._priority = math.huge
     else
         instance._priority = UnitUtils.getPriority(instance._target)

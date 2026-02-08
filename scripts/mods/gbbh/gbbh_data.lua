@@ -73,6 +73,6 @@ mod.UnitPriority = {
     ["renegade_flamer"] = Enum.Priority.Low
 }
 
-mod._DEBUG = true
+mod._DEBUG = false
 
 return modData

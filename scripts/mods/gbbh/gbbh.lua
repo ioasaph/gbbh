@@ -139,6 +139,12 @@ function mod.update(dt)
 
     debounce = debounce - dt
 
+    if (currentTag ~= nil) then
+        if (not currentTag:isExpired() and currentTag:getCause() == Enum.Cause.Rescue) then
+            return
+        end
+    end
+
     if (mod:get("rescue_enabled")) then
         if (mod:get("rescue_owner_priority") and rescue(UnitUtils.getLocalPlayer())) then
             return

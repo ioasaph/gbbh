@@ -58,7 +58,7 @@ function Tag:compare(otherTag)
         return 1
     elseif (self._cause == Enum.Cause.Rescue and otherTag:getCause() == Enum.Cause.Rescue) then
         return 0
-    elseif (self.cause == Enum.Cause.Scouting and otherTag:getCause() == Enum.Cause.Ping) then
+    elseif (self._cause == Enum.Cause.Scouting and otherTag:getCause() == Enum.Cause.Ping) then
         return -1
     elseif (self._priority == otherTag:getPriority()) then
         return 0

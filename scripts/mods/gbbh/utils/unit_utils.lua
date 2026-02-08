@@ -66,25 +66,25 @@ end
 
 function UnitUtils.mark(unit)
     if (UnitUtils._marking) then
-        mod:debug("Mark fail: already marking")
+        -- mod:debug("Mark fail: already marking")
         return false
     end
 
     local localUnit = UnitUtils.getLocalUnit()
     if (not UnitUtils.hasCompanion(localUnit)) then
-        mod:debug("Mark fail: hound isn't spawned")
+        -- mod:debug("Mark fail: hound isn't spawned")
         return false
     end
 
     local unitData = ScriptUnit.has_extension(unit, "unit_data_system")
     if (unitData == nil) then
-        mod:debug("Mark fail: unit has no data")
+        -- mod:debug("Mark fail: unit has no data")
         return false
     end
 
     local tags = Managers.state.extension:system("smart_tag_system")
     if (tags == nil) then
-        mod:debug("Mark fail: tag system isn't initialised")
+        -- mod:debug("Mark fail: tag system isn't initialised")
         return false
     end
 

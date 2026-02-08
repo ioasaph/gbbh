@@ -19,21 +19,21 @@ local currentTag = nil
 local function updateTag(newTag)
     if (currentTag ~= nil) then
         if (currentTag:equals(newTag) or currentTag:getTarget() == newTag:getTarget()) then
-            mod:debug(string.format("New tag is the same as current tag"))
+            -- mod:debug(string.format("New tag is the same as current tag"))
             return false
         elseif (newTag:compare(currentTag) < 1 and not currentTag:isExpired()) then
-            mod:debug(string.format("Expired: %s, comparison: %d, auto?: %s:", currentTag:isExpired(), newTag:compare(currentTag), newTag:isAuto()))
+            -- mod:debug(string.format("Expired: %s, comparison: %d, auto?: %s:", currentTag:isExpired(), newTag:compare(currentTag), newTag:isAuto()))
             return false
         end
     end
 
-    mod:debug(string.format("Current tag: %s", currentTag))
-    mod:debug(string.format("New tag: %s", newTag))
+    -- mod:debug(string.format("Current tag: %s", currentTag))
+    -- mod:debug(string.format("New tag: %s", newTag))
 
     local result = UnitUtils.mark(newTag:getTarget())
     if (result) then
         currentTag = newTag
-        mod:debug("Tag accepted")
+        -- mod:debug("Tag accepted")
     end
 
     return result
@@ -57,7 +57,10 @@ end
 
 local queue = nil
 local function enqueueUnit(_, _, unit)
-    if (not mod:get("scouting_enabled") or UnitUtils.getPriority(unit) == -1) then
+    if (not mod:get("scouting_enabled")) then
+        queue = nil
+        return
+    elseif (UnitUtils.getPriority(unit) == -1) then
         return
     elseif (queue == nil) then
         queue = { }

@@ -1,7 +1,9 @@
 local mod = get_mod("gbbh")
 
-local UnitUtils = mod:io_dofile("gbbh/scripts/mods/gbbh/utils/unit_utils")
+local Enum = mod:io_dofile("gbbh/scripts/mods/gbbh/data/enum")
 local Tag = mod:io_dofile("gbbh/scripts/mods/gbbh/data/tag")
+
+local UnitUtils = mod:io_dofile("gbbh/scripts/mods/gbbh/utils/unit_utils")
 
 function mod:debug(log)
     if (self._DEBUG) then
@@ -18,10 +20,10 @@ end
 local currentTag = nil
 local function updateTag(newTag)
     if (currentTag ~= nil) then
-        if (currentTag:equals(newTag) or currentTag:getTarget() == newTag:getTarget()) then
+        if (newTag:equals(currentTag) or newTag:getTarget() == currentTag:getTarget()) then
             -- mod:debug(string.format("New tag is the same as current tag"))
             return false
-        elseif (newTag:compare(currentTag) < 1 and not currentTag:isExpired()) then
+        elseif (newTag:compare(currentTag) < 1) then
             -- mod:debug(string.format("Expired: %s, comparison: %d, auto?: %s:", currentTag:isExpired(), newTag:compare(currentTag), newTag:isAuto()))
             return false
         end
@@ -47,7 +49,7 @@ local function rescue(player)
         return false
     end
 
-    local result = updateTag(Tag.new(playerUnit, disablingUnit, true))
+    local result = updateTag(Tag.new(playerUnit, disablingUnit, Enum.Cause.Rescue))
     if (result) then
         mod:echo(string.format("[Rescuing] Helping %s with %s", UnitUtils.getCharacterName(player), UnitUtils.getBreedName(disablingUnit)))
     end
@@ -66,7 +68,7 @@ local function enqueueUnit(_, _, unit)
         queue = { }
     end
 
-    queue[#queue + 1] = Tag.new(UnitUtils.getLocalUnit(), unit, true)
+    queue[#queue + 1] = Tag.new(UnitUtils.getLocalUnit(), unit, Enum.Cause.Scouting)
 end
 
 local function scout()
@@ -119,7 +121,7 @@ mod:hook_safe("SmartTag", "init", function(_, _, _, taggerUnit, targetUnit)
         return
     end
 
-    if (updateTag(Tag.new(taggerUnit, targetUnit, false))) then
+    if (updateTag(Tag.new(taggerUnit, targetUnit, Enum.Cause.Ping))) then
         mod:echo(string.format("[Ping] Helping %s with %s", UnitUtils.getCharacterName(UnitUtils.getPlayerFromUnit(taggerUnit)), UnitUtils.getBreedName(targetUnit)))
     end
 end)

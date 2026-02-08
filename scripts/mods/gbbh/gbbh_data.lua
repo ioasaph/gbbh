@@ -65,12 +65,14 @@ mod.UnitPriority = {
     ["renegade_netgunner"] = Enum.Priority.High,
     ["chaos_poxwalker_bomber"] = Enum.Priority.High,
     ["chaos_hound"] = Enum.Priority.High,
+    ["chaos_hound_mutator"] = Enum.Priority.High,
 
     ["renegade_sniper"] = Enum.Priority.Medium,
     ["renegade_grenadier"] = Enum.Priority.Medium,
     ["cultist_grenadier"] = Enum.Priority.Medium,
 
     ["chaos_plague_ogryn_sprayer"] = Enum.Priority.Low,
+    ["cultist_flamer"] = Enum.Priority.Low,
     ["renegade_flamer"] = Enum.Priority.Low
 }
 

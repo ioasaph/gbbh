@@ -125,7 +125,7 @@ mod:hook_safe("SmartTag", "init", function(_, _, _, taggerUnit, targetUnit)
         return
     end
 
-    if ((currentTag ~= nil and currentTag:getTarget() ~= targetUnit) and UnitUtils.getPriority(unit) == -1 and updateTag(Tag.new(taggerUnit, targetUnit, Enum.Cause.Ping))) then
+    if (updateTag(Tag.new(taggerUnit, targetUnit, Enum.Cause.Ping))) then
         mod:echo(string.format("[Ping] Helping %s with %s", UnitUtils.getCharacterName(UnitUtils.getPlayerFromUnit(taggerUnit)), UnitUtils.getBreedName(targetUnit)))
     end
 end)
